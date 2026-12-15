@@ -1,0 +1,6 @@
+{
+  "name": "ShopScan POS",
+  "description": "Offline-first shop & supermarket inventory and point-of-sale PWA for Homedroid.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

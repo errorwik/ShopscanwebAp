@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+coverage/
+data/
+playwright-report/
+test-results/
+shopscan-pos-source.zip
+.DS_Store
+*.log
+.env*
+!.env.example
