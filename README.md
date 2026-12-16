@@ -70,6 +70,23 @@ In Android Settings on the Homedroid phone:
 
 ---
 
+## Running Locally in VS Code
+
+1. Verify you have **Node.js 22.13+** installed (`node -v`). Earlier versions (such as Node 18 or 20) do not include built-in `node:sqlite` and will exit with a version message.
+2. Open the project folder in VS Code and run:
+   ```bash
+   npm install
+   npm run dev
+   ```
+3. Open **http://localhost:3000** in your browser (do not use `http://0.0.0.0:3000` on Windows). Camera barcode scanning works directly on `localhost`.
+4. To test the production build locally:
+   ```bash
+   npm run build
+   npm start
+   ```
+
+---
+
 ## Local Development & Verification
 
 ```bash

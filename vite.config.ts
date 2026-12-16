@@ -4,6 +4,11 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const hmrDisabled =
+  process.env.DISABLE_HMR === 'true' ||
+  Boolean(process.env.K_SERVICE) ||
+  Boolean(process.env.APP_URL);
+
 export default defineConfig({
   root: path.resolve(__dirname, 'web'),
   publicDir: path.resolve(__dirname, 'web/public'),
@@ -92,7 +97,8 @@ export default defineConfig({
     sourcemap: false,
   },
   server: {
-    hmr: process.env.DISABLE_HMR !== 'true',
-    watch: process.env.DISABLE_HMR === 'true' ? null : {},
+    hmr: !hmrDisabled,
+    ws: hmrDisabled ? false : undefined,
+    watch: hmrDisabled ? null : {},
   },
 });

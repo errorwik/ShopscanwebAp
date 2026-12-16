@@ -9,8 +9,9 @@
   "scripts": {
     "dev": "tsx server/index.ts",
     "build": "vite build && esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/server.mjs",
+    "prestart": "node -e \"import('node:fs').then(fs=>{if(!fs.existsSync('dist/server.mjs')){console.error('Build output missing. Run: npm run build');process.exit(1);}})\"",
     "start": "node dist/server.mjs",
-    "clean": "rm -rf dist",
+    "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('dist',{recursive:true,force:true}))\"",
     "lint": "tsc --noEmit",
     "eslint": "eslint .",
     "format:check": "prettier --check \"server/**/*.ts\" \"web/src/**/*.{ts,tsx}\" \"shared/**/*.ts\" \"tests/**/*.ts\"",
