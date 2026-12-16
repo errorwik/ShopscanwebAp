@@ -4,11 +4,61 @@
     {
       "type": "node",
       "request": "launch",
-      "name": "Run ShopScan POS (Dev)",
+      "name": "Debug Server + Vite (Dev)",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "pattern": "Local:\\s+(https?://localhost:[0-9]+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug Production Server",
+      "preLaunchTask": "ShopScan: Build",
+      "program": "${workspaceFolder}/dist/server.mjs",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "NODE_ENV": "production"
+      },
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "pattern": "Local:\\s+(https?://localhost:[0-9]+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Debug Frontend (Chrome)",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/web/src"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug Vitest (Unit Tests)",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vitest", "run"],
       "console": "integratedTerminal",
       "skipFiles": ["<node_internals>/**"]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full-Stack (Server + Chrome)",
+      "configurations": ["Debug Server + Vite (Dev)", "Debug Frontend (Chrome)"],
+      "stopAll": true
     }
   ]
 }

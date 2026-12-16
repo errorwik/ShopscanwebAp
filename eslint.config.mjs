@@ -30,7 +30,17 @@ try {
 }
 
 export default [
-  { ignores: ['dist/**', 'node_modules/**', 'data/**', 'playwright-report/**', '**/*.ts', '**/*.tsx'] },
+  {
+    ignores: [
+      'dist/**',
+      'web/dev-dist/**',
+      'node_modules/**',
+      'data/**',
+      'playwright-report/**',
+      '**/*.ts',
+      '**/*.tsx',
+    ],
+  },
   js.configs.recommended,
   {
     files: ['scripts/**/*.mjs'],
@@ -39,6 +49,7 @@ export default [
         process: 'readonly',
         Buffer: 'readonly',
         console: 'readonly',
+        URL: 'readonly',
       },
     },
   },

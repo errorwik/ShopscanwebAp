@@ -7,16 +7,25 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "check:node": "node scripts/check-node.mjs",
+    "predev": "npm run check:node",
     "dev": "tsx server/index.ts",
-    "build": "vite build && esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/server.mjs",
-    "prestart": "node -e \"import('node:fs').then(fs=>{if(!fs.existsSync('dist/server.mjs')){console.error('Build output missing. Run: npm run build');process.exit(1);}})\"",
+    "prebuild": "npm run check:node",
+    "build:client": "vite build",
+    "build:server": "esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/server.mjs",
+    "build": "npm run build:client && npm run build:server",
+    "prestart": "npm run check:node && node -e \"import('node:fs').then(fs=>{if(!fs.existsSync('dist/server.mjs')){console.error('Build output missing. Run: npm run build');process.exit(1);}})\"",
     "start": "node dist/server.mjs",
     "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('dist',{recursive:true,force:true}))\"",
     "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
     "eslint": "eslint .",
+    "format": "prettier --write \"server/**/*.ts\" \"web/src/**/*.{ts,tsx}\" \"shared/**/*.ts\" \"tests/**/*.ts\"",
     "format:check": "prettier --check \"server/**/*.ts\" \"web/src/**/*.{ts,tsx}\" \"shared/**/*.ts\" \"tests/**/*.ts\"",
+    "pretest": "npm run check:node",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "verify": "npm run lint && npm run eslint && npm run format:check && npm test && npm run build",
     "export:zip": "tsx scripts/export-zip.ts"
   },
   "dependencies": {

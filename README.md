@@ -72,13 +72,14 @@ In Android Settings on the Homedroid phone:
 
 ## Running Locally in VS Code
 
-1. Verify you have **Node.js 22.13+** installed (`node -v`). Earlier versions (such as Node 18 or 20) do not include built-in `node:sqlite` and will exit with a version message.
+1. Verify you have **Node.js 22.13+** installed (`node -v` or `npm run check:node`). Earlier versions (such as Node 18 or 20) do not include built-in `node:sqlite` and will exit with a clear version message.
 2. Open the project folder in VS Code and run:
    ```bash
    npm install
    npm run dev
    ```
-3. Open **http://localhost:3000** in your browser (do not use `http://0.0.0.0:3000` on Windows). Camera barcode scanning works directly on `localhost`.
+   Or press **F5** in VS Code using the included launch configurations (`Debug Server + Vite (Dev)`, `Debug Production Server`, `Full-Stack (Server + Chrome)`, and `Debug Vitest (Unit Tests)`).
+3. Open **http://localhost:3000** in your browser (do not use `http://0.0.0.0:3000` on Windows). Camera barcode scanning works directly on `localhost`. Set `DISABLE_HMR=true` in `.env` if developing behind a reverse proxy that blocks Vite HMR WebSockets.
 4. To test the production build locally:
    ```bash
    npm run build
@@ -91,11 +92,14 @@ In Android Settings on the Homedroid phone:
 
 ```bash
 npm install
-npm run dev        # Runs Express + Vite dev server on http://0.0.0.0:3000
-npm run lint       # Strict TypeScript check
-npm run eslint     # ESLint check
-npm test           # Vitest unit & DB integration tests
-npm run build      # Builds frontend + production server bundle (dist/server.mjs)
-npm start          # Runs production single-process server
-npm run export:zip # Creates shopscan-pos-source.zip excluding node_modules/dist/data
+npm run check:node   # Validates Node.js >= 22.13.0 and built-in node:sqlite
+npm run dev          # Runs Express + Vite dev server on port 3000
+npm run lint         # Strict TypeScript check (alias: npm run typecheck)
+npm run eslint       # ESLint check
+npm run format:check # Prettier formatting check (fix with: npm run format)
+npm test             # Vitest unit & DB integration tests
+npm run build        # Builds client (build:client) + server bundle (build:server)
+npm run verify       # Runs typecheck, eslint, format:check, tests, and build
+npm start            # Runs production single-process server
+npm run export:zip   # Creates shopscan-pos-source.zip excluding node_modules/dist/data
 ```

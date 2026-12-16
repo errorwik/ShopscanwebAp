@@ -8,7 +8,7 @@ import express from 'express';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, '..');
 
-function assertSupportedNodeVersion(): void {
+async function assertSupportedNodeVersion(): Promise<void> {
   const [majorStr, minorStr] = process.versions.node.split('.');
   const major = Number.parseInt(majorStr || '0', 10);
   const minor = Number.parseInt(minorStr || '0', 10);
@@ -19,6 +19,24 @@ function assertSupportedNodeVersion(): void {
         `ShopScan POS requires Node.js >= 22.13.0 (for built-in node:sqlite).`,
         `Current Node.js version: v${process.versions.node}`,
         `Fix: install Node 22 LTS (https://nodejs.org) or run "nvm install 22 && nvm use 22".`,
+        '',
+      ].join('\n')
+    );
+    process.exit(1);
+  }
+
+  try {
+    const sqlite = await import('node:sqlite');
+    if (typeof sqlite.DatabaseSync !== 'function') {
+      throw new Error('DatabaseSync export is missing');
+    }
+  } catch (err) {
+    console.error(
+      [
+        '',
+        `ShopScan POS requires Node.js built-in node:sqlite support.`,
+        `Error loading node:sqlite: ${err instanceof Error ? err.message : String(err)}`,
+        `Fix: upgrade to Node.js 22 LTS (>= 22.13.0) with SQLite enabled.`,
         '',
       ].join('\n')
     );
@@ -40,7 +58,7 @@ function getLanAddresses(): string[] {
 }
 
 async function main() {
-  assertSupportedNodeVersion();
+  await assertSupportedNodeVersion();
 
   const { loadConfig } = await import('./config');
   const { attachStaticFrontend, createApp } = await import('./app');

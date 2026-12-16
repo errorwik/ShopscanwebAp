@@ -8,6 +8,7 @@ const outZip = path.join(root, 'shopscan-pos-source.zip');
 const IGNORE_DIRS = new Set([
   'node_modules',
   'dist',
+  'dev-dist',
   'data',
   '.git',
   'playwright-report',

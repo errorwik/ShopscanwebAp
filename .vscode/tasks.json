@@ -2,6 +2,12 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "ShopScan: Check Node.js",
+      "type": "npm",
+      "script": "check:node",
+      "problemMatcher": []
+    },
+    {
       "label": "ShopScan: Dev Server",
       "type": "npm",
       "script": "dev",
@@ -9,10 +15,30 @@
       "problemMatcher": []
     },
     {
+      "label": "ShopScan: Build",
+      "type": "npm",
+      "script": "build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "ShopScan: Build & Start",
       "type": "shell",
       "command": "npm run build && npm start",
       "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "ShopScan: Verify (Lint, Format, Test, Build)",
+      "type": "npm",
+      "script": "verify",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
       "problemMatcher": []
     }
   ]
